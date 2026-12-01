@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Limio Courier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,700&family=Inter:wght@400;600;700&display=swap">
+<style>
+  /* Demo news site: article with a hard paywall. Offers come from a Limio shop page in an iframe. */
+  :root {
+    --bg: #ffffff;
+    --fg: #16161d;
+    --muted: #5b5b6b;
+    --rule: #e4e4ec;
+    --brand: #4b2bd6;
+    --brand-ink: #ffffff;
+    --serif: "Source Serif 4", Georgia, serif;
+    --sans: Inter, system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--sans); }
+  .wrap { max-width: 1100px; margin: 0 auto; padding-inline: max(16px, 4vw); }
+
+  .demo-bar { background: var(--fg); color: var(--bg); font-size: 12px; letter-spacing: .04em; text-align: center; padding: 6px 16px; }
+  header.masthead { border-bottom: 1px solid var(--rule); }
+  .masthead .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 18px; }
+  .logo { font-family: var(--serif); font-weight: 700; font-size: clamp(24px, 4vw, 34px); letter-spacing: -.01em; }
+  .logo span { color: var(--brand); }
+  .masthead nav { display: flex; gap: 20px; font-size: 14px; color: var(--muted); flex-wrap: wrap; }
+  .btn { background: var(--brand); color: var(--brand-ink); border: 0; border-radius: 4px; padding: 9px 16px; font: 600 14px var(--sans); cursor: pointer; }
+
+  article { max-width: 680px; margin: 0 auto; padding-block: 40px 0; }
+  .kicker { color: var(--brand); font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; }
+  h1 { font-family: var(--serif); font-size: clamp(30px, 5vw, 46px); line-height: 1.1; margin: 10px 0 14px; text-wrap: balance; }
+  .standfirst { font-family: var(--serif); font-size: 21px; line-height: 1.45; color: var(--muted); margin: 0 0 18px; }
+  .byline { font-size: 13px; color: var(--muted); border-block: 1px solid var(--rule); padding-block: 10px; margin-bottom: 24px; }
+  .hero { aspect-ratio: 16 / 9; max-width: 100%; border-radius: 2px; background:
+      radial-gradient(circle at 30% 40%, #8f7cf0 0, transparent 45%),
+      radial-gradient(circle at 75% 65%, #2b1a7a 0, transparent 55%), #5940d9; margin-bottom: 6px; }
+  .caption { font-size: 12px; color: var(--muted); margin-bottom: 26px; }
+  .body p { font-family: var(--serif); font-size: 19px; line-height: 1.65; margin: 0 0 1.1em; }
+
+  /* Hard paywall: the rest of the story fades out and the offers replace it. */
+  .locked { position: relative; max-height: 190px; overflow: hidden; }
+  .locked::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(255,255,255,0), var(--bg) 85%); }
+  .paywall { border-top: 3px solid var(--brand); margin-top: 8px; padding-top: 22px; text-align: center; }
+  .paywall h2 { font-family: var(--serif); font-size: 26px; margin: 0 0 6px; }
+  .paywall p.sub { color: var(--muted); margin: 0 0 18px; }
+  .paywall .login { font-size: 14px; color: var(--muted); margin-top: 10px; }
+  .paywall .login a { color: var(--brand); font-weight: 600; }
+  #limio-frame { display: block; width: 100%; height: 600px; border: 0; }
+  .config-msg { background: #fff6d6; border: 1px solid #e8cf73; border-radius: 4px; padding: 16px; font-size: 14px; text-align: left; }
+  .config-msg code { background: #00000010; padding: 1px 4px; border-radius: 3px; }
+
+  footer { border-top: 1px solid var(--rule); margin-top: 60px; padding-block: 24px; font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+  <div class="demo-bar">DEMO SITE · Paywall and checkout powered by Limio</div>
+
+  <header class="masthead">
+    <div class="wrap">
+      <div class="logo">The Limio <span>Courier</span></div>
+      <nav><span>News</span><span>Sport</span><span>Business</span><span>Culture</span></nav>
+      <button class="btn" type="button" onclick="document.getElementById('paywall').scrollIntoView({behavior:'smooth'})">Subscribe</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <div class="kicker">Exclusive · Local News</div>
+      <h1>Harbour regeneration plan wins approval after two-year battle</h1>
+      <p class="standfirst">Councillors back the £140m waterfront scheme, which promises 900 homes, a new ferry terminal and a public park on the old dock site.</p>
+      <div class="byline">By Jamie Reid, Local Affairs Correspondent · 1 December 2026 · 6 min read</div>
+      <div class="hero" role="img" aria-label="Illustration of the waterfront"></div>
+      <div class="caption">An artist's impression of the redeveloped quayside.</div>
+
+      <div class="body">
+        <p>The long-delayed regeneration of the city's harbour moved a step closer yesterday after the planning committee voted eight to three in favour of the scheme, ending a dispute that has divided residents since 2024.</p>
+        <div class="locked">
+          <p>Developers say the first phase, which includes the ferry terminal and 300 homes, could start as early as next spring. Opponents had argued that the plans gave too little space to affordable housing and would push up rents in the surrounding streets.</p>
+          <p>Under the approved terms, 25 percent of the new homes must be offered at below market rent, up from the 15 percent in the original application. The council will also hold back part of the funding until the park is complete.</p>
+        </div>
+      </div>
+
+      <section class="paywall" id="paywall" aria-label="Subscribe to keep reading">
+        <h2>Subscribe to keep reading</h2>
+        <p class="sub">Unlimited access to every story, the daily e-paper and the app.</p>
+        <div id="limio-slot"></div>
+        <div class="login">Already a subscriber? <a href="#" id="login-link">Log in</a></div>
+      </section>
+    </article>
+  </main>
+
+  <footer><div class="wrap">© 2026 The Limio Courier. A demonstration site. All stories are fictional.</div></footer>
+
+<script>
+  // Set the Limio shop page here, or pass ?shop=<url> in the address bar.
+  const DEFAULT_SHOP_URL = "https://saas-dev-shop.prod.limio.com/paywall-offers";
+
+  (function () {
+    const params = new URLSearchParams(location.search);
+    const shopUrl = params.get("shop") || DEFAULT_SHOP_URL;
+    const slot = document.getElementById("limio-slot");
+
+    if (!shopUrl) {
+      slot.innerHTML = '<div class="config-msg"><strong>No Limio page set.</strong> Add <code>?shop=https://&lt;tenant&gt;-shop.../&lt;offers-page&gt;</code> to the address, or set <code>DEFAULT_SHOP_URL</code> in this file.</div>';
+      return;
+    }
+
+    let shopOrigin;
+    try { shopOrigin = new URL(shopUrl).origin; } catch (e) {
+      slot.innerHTML = '<div class="config-msg"><strong>The shop URL is not valid.</strong> Use a full https:// address.</div>';
+      return;
+    }
+
+    // Register the listener before the iframe exists, or the first @limio/pageSize messages are lost.
+    window.addEventListener("message", function (event) {
+      const frame = document.getElementById("limio-frame");
+      if (!frame || event.origin !== shopOrigin || event.source !== frame.contentWindow) return;
+      const msg = event.data;
+      if (msg && typeof msg === "object" && msg.type === "@limio/pageSize" && msg.payload && msg.payload.height) {
+        frame.style.height = msg.payload.height + "px";
+      }
+    });
+
+    const frame = document.createElement("iframe");
+    frame.id = "limio-frame";
+    frame.title = "Subscription offers";
+    frame.src = shopUrl;
+    frame.referrerPolicy = "unsafe-url";
+    frame.allow = "payment";
+    slot.appendChild(frame);
+  })();
+</script>
+</body>
+</html>
