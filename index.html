@@ -23,6 +23,10 @@
   .wrap { max-width: 1100px; margin: 0 auto; padding-inline: max(16px, 4vw); }
 
   .demo-bar { background: var(--fg); color: var(--bg); font-size: 12px; letter-spacing: .04em; text-align: center; padding: 6px 16px; }
+  .view-as { display: inline-flex; flex-wrap: wrap; gap: 4px 12px; margin-left: 14px; }
+  .view-as span { opacity: .7; }
+  .view-as a { color: inherit; opacity: .75; }
+  .view-as a[aria-current] { opacity: 1; font-weight: 700; text-decoration: none; border-bottom: 2px solid #8f7cf0; }
   header.masthead { border-bottom: 1px solid var(--rule); }
   .masthead .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 18px; }
   .logo { font-family: var(--serif); font-weight: 700; font-size: clamp(24px, 4vw, 34px); letter-spacing: -.01em; }
@@ -57,7 +61,7 @@
 </style>
 </head>
 <body>
-  <div class="demo-bar">DEMO SITE · Paywall and checkout powered by Limio</div>
+  <div class="demo-bar">DEMO SITE · Paywall and checkout powered by Limio <span class="view-as" id="view-as"><span>View as:</span></span></div>
 
   <header class="masthead">
     <div class="wrap">
@@ -97,12 +101,42 @@
 
 <script>
   // Set the Limio shop page here, or pass ?shop=<url> in the address bar.
-  const DEFAULT_SHOP_URL = "https://saas-dev-shop.prod.limio.com/paywall-offers";
+  // /paywall/ is a Limio journey: it picks the offer page from the query string (or A/B splits).
+  const DEFAULT_SHOP_URL = "https://saas-dev-shop.prod.limio.com/paywall/";
+
+  // Reader context the site passes to the Limio journey. "View as" links set these.
+  const VIEWS = [
+    { label: "Default reader", key: "" },
+    { label: "Sport reader", key: "section", value: "sport" },
+    { label: "Returning reader", key: "reader", value: "returning" }
+  ];
 
   (function () {
     const params = new URLSearchParams(location.search);
-    const shopUrl = params.get("shop") || DEFAULT_SHOP_URL;
     const slot = document.getElementById("limio-slot");
+
+    let shopUrl = params.get("shop") || DEFAULT_SHOP_URL;
+    const active = VIEWS.find(function (v) { return v.key && params.get(v.key) === v.value; }) || VIEWS[0];
+    if (shopUrl && active.key) {
+      try {
+        const u = new URL(shopUrl);
+        u.searchParams.set(active.key, active.value);
+        shopUrl = u.toString();
+      } catch (e) {}
+    }
+
+    // Demo switcher in the top bar.
+    const bar = document.getElementById("view-as");
+    VIEWS.forEach(function (v) {
+      const next = new URLSearchParams();
+      if (params.get("shop")) next.set("shop", params.get("shop"));
+      if (v.key) next.set(v.key, v.value);
+      const a = document.createElement("a");
+      a.href = "?" + next.toString() + "#paywall";
+      a.textContent = v.label;
+      if (v === active) a.setAttribute("aria-current", "true");
+      bar.appendChild(a);
+    });
 
     if (!shopUrl) {
       slot.innerHTML = '<div class="config-msg"><strong>No Limio page set.</strong> Add <code>?shop=https://&lt;tenant&gt;-shop.../&lt;offers-page&gt;</code> to the address, or set <code>DEFAULT_SHOP_URL</code> in this file.</div>';
